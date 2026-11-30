@@ -46,6 +46,7 @@ companion_notes:
 # Quill already writes each PDF whole and atomically, so the shortest settle
 # notasync allows (whole seconds) is safe. quill-stage keeps the PDF's mtime,
 # which is already about a second old when staged, so a file is filed on the
-# second pass that sees it: about 1 to 2 s after staging.
-poll_interval: 1
+# second pass that sees it: about 5 to 10 s after staging. A 1 s poll
+# kept a core near 30% on a full scan every second for no visible gain.
+poll_interval: 5
 settle_seconds: 1
