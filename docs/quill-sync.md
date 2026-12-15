@@ -251,15 +251,21 @@ side is under `lib/data/quill_sync/` and `lib/data/quill_defaults.dart`.
 
 ## Building and installing
 
-`scripts/install-on-ipad.sh`, on a Mac whose Xcode is signed in as the team, in a
-session that can read the login keychain: on the mini, a window of the `mini-host`
-tmux; on the MacBook, a Terminal window on its desktop. The iPad has to be on USB
-or the same Wi-Fi as that Mac, unlocked. `QUILL_BUILD_ONLY=1` stops before the
-install, which replaces the running app.
+**Build and install from the MacBook by default** (Sam, 2026-12-14). Run
+`scripts/install-on-ipad.sh` from the MacBook (its shell in the GUI session can read the
+login keychain). It has a valid Apple Development certificate (`956EA75D`), Flutter and
+CocoaPods, and reached the iPad over home Wi-Fi: build about 3 minutes, install in
+seconds. The iPad has to be unlocked and on the same Wi-Fi or USB; the final launch step
+fails with `Locked` if it is not, which is harmless. `QUILL_BUILD_ONLY=1` stops before
+the install, which replaces the running app. If the first run says `Failed to parse
+package_graph.json`, run it again (`pub get` repairs it).
 
-Since 2026-11-08 the mini is where this works. It reached the iPad over home Wi-Fi
-(build about 10 minutes, install in seconds). The MacBook's Xcode has no account,
-and `-allowProvisioningUpdates` stops there with `No Accounts`.
+The mini is the fallback, not the first try. It needs the `mini-host` tmux (unlocked
+login keychain) and Xcode signed in as the team, and that sign-in lapses
+(2026-12-14: "login details were rejected", so it fell back to a revoked certificate and
+the build failed). The MacBook's Xcode has no account, so `-allowProvisioningUpdates`
+there says `No Accounts`, but an installed valid certificate and cached profile are enough
+to sign. Test that before assuming a machine cannot do it.
 
 What has gone wrong, and how it looks:
 
