@@ -3,11 +3,11 @@
 # Build this fork (bundle id com.samstuhl.saber, team W2X4GVG63F) signed with
 # Sam's Apple Development identity and install it on a device on USB or the same
 # Wi-Fi as this Mac. Needs a Mac with Flutter, CocoaPods and Xcode signed in as the
-# team (sam@stuhlfamily.com), the device trusted and unlocked. The mini can do all of
-# this at home; the MacBook's Xcode has no account since 2026-11-08 ("No Accounts").
-# Run it in a Terminal window on that Mac's desktop, or on the mini in a window
-# of the mini-host tmux session, not over a plain ssh: signing needs the
-# unlocked login keychain ("User interaction is not allowed" over ssh).
+# team (sam@stuhlfamily.com), the device trusted and unlocked. Run it on the MacBook
+# first (the norm since 2026-12-14: it has a valid certificate and reaches the iPad
+# over home Wi-Fi). The mini is the fallback, in a window of the mini-host tmux
+# session; not over a plain ssh: signing needs the unlocked login keychain
+# ("User interaction is not allowed" over ssh), and the mini's Xcode sign-in lapses.
 #
 #   scripts/install-on-ipad.sh [<device udid> [<devicectl id>]]
 #
